@@ -1,0 +1,282 @@
+<div class="question-box">
+  <h2>Did you forget me? 🥺</h2>
+
+  <div class="buttons">
+    <button class="yes-btn" onclick="showLove()">Yes ❤️</button>
+    <button class="no-btn" id="noBtn">No 💔</button>
+  </div>
+
+  <div class="cute-message" id="cuteMessage">
+    I knew you still care about me 😭❤️
+  </div>
+</div>
+
+<style>
+.question-box{
+  margin-top:30px;
+  text-align:center;
+}
+
+.question-box h2{
+  color:#ff4d6d;
+  margin-bottom:20px;
+}
+
+.buttons{
+  position:relative;
+  height:120px;
+}
+
+.yes-btn,
+.no-btn{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+  position:absolute;
+}
+
+.yes-btn{
+  background:#ff4d6d;
+  color:white;
+  left:35%;
+}
+
+.no-btn{
+  background:#444;
+  color:white;
+  left:55%;
+}
+
+.cute-message{
+  margin-top:25px;
+  color:#ff4d6d;
+  font-size:1.2rem;
+  font-weight:bold;
+  display:none;
+  animation: pop 0.5s ease;
+}
+
+@keyframes pop{
+  from{
+    transform:scale(0.5);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+</style>
+
+<script>
+function showLove(){
+  document.getElementById("cuteMessage").style.display = "block";
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton(){
+  const x = Math.floor(Math.random() * 250);
+  const y = Math.floor(Math.random() * 80);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+</script>
+<!-- SWEET POPUP -->
+<div class="love-popup" id="lovePopup">
+  
+  <div class="popup-box">
+    <h1>❤️ You Still Remember Me ❤️</h1>
+
+    <p>
+      I know I made mistakes, and maybe I hurt your heart in ways I never should have.  
+      But trust me… not a single day passes where I stop caring about you.  
+
+      You are honestly one of the most special people in my life.  
+      Your smile, your care, your little reactions, even your anger and nakhre —
+      everything about you became important to me without me even realizing it.  
+
+      Sometimes I still randomly smile thinking about you.  
+      Sometimes I read old chats and miss those moments quietly.  
+
+      I don't want perfect moments with someone else…  
+      I just want real moments with you.  
+
+      And if you still remember me even a little bit,
+      then maybe there is still a tiny place for me in your heart ❤️
+    </p>
+
+    <button onclick="closePopup()">Awww 💖</button>
+  </div>
+
+</div>
+
+<style>
+.love-popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(6px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+  overflow:hidden;
+}
+
+.popup-box{
+  width:90%;
+  max-width:600px;
+  background:white;
+  padding:35px;
+  border-radius:25px;
+  text-align:center;
+  animation: popupAnim 0.6s ease;
+  box-shadow:0 0 30px rgba(255,77,109,0.4);
+  position:relative;
+}
+
+.popup-box h1{
+  color:#ff4d6d;
+  margin-bottom:20px;
+}
+
+.popup-box p{
+  color:#444;
+  line-height:1.8;
+  font-size:1.05rem;
+}
+
+.popup-box button{
+  margin-top:25px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  font-size:1rem;
+}
+
+@keyframes popupAnim{
+  from{
+    transform:scale(0.7);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+/* Floating hearts after YES */
+
+.flying-heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:24px;
+  animation:fly 4s linear forwards;
+  z-index:1000;
+}
+
+@keyframes fly{
+  0%{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-120vh) scale(1.8) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+
+<script>
+function showLove(){
+
+  document.getElementById("lovePopup").style.display = "flex";
+
+  for(let i=0; i<25; i++){
+
+    let heart = document.createElement("div");
+
+    heart.classList.add("flying-heart");
+
+    heart.innerHTML = ["❤️","💖","💕","💗","💞"][Math.floor(Math.random()*5)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+      (Math.random() * 2 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }
+}
+
+function closePopup(){
+  document.getElementById("lovePopup").style.display = "none";
+}
+</script><!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+  <source src="https://files.catbox.moe/8l6g8p.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Music Button -->
+<button id="musicBtn" onclick="toggleMusic()">
+  🎵 Music
+</button>
+
+<style>
+#musicBtn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  padding:12px 18px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  font-size:1rem;
+  z-index:1000;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+</style>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+music.volume = 0.4;
+
+function toggleMusic(){
+
+  if(music.paused){
+    music.play();
+    document.getElementById("musicBtn").innerHTML = "🎵 Music";
+  }else{
+    music.pause();
+    document.getElementById("musicBtn").innerHTML = "🔇 Muted";
+  }
+}
+
+/* Mobile autoplay fix */
+
+document.addEventListener("click", () => {
+  music.play();
+}, { once:true });
+</script>
